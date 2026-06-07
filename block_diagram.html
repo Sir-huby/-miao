@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>STM32F103C8T6 系统结构框图</title>
+<style>
+  body {
+    margin: 0; padding: 40px;
+    background: #f0f2f5;
+    font-family: 'Microsoft YaHei', sans-serif;
+    display: flex; justify-content: center;
+  }
+  svg { filter: drop-shadow(0 2px 8px rgba(0,0,0,0.15)); }
+  .title { font-size: 20px; font-weight: bold; fill: #1a1a2e; }
+  .mcu-label { font-size: 16px; font-weight: bold; fill: #fff; }
+  .mcu-sub { font-size: 11px; fill: rgba(255,255,255,0.8); }
+  .pin-label { font-size: 11px; fill: #333; font-family: Consolas, monospace; }
+  .periph-title { font-size: 13px; font-weight: bold; fill: #fff; }
+  .periph-detail { font-size: 10px; fill: rgba(255,255,255,0.85); }
+  .conn-line { stroke: #555; stroke-width: 1.5; fill: none; }
+  .conn-dot { fill: #555; }
+  .group-label { font-size: 12px; fill: #888; font-style: italic; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680">
+  <defs>
+    <linearGradient id="mcu-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2c3e50"/>
+      <stop offset="100%" style="stop-color:#3498db"/>
+    </linearGradient>
+    <linearGradient id="sensor-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#27ae60"/>
+      <stop offset="100%" style="stop-color:#2ecc71"/>
+    </linearGradient>
+    <linearGradient id="display-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#8e44ad"/>
+      <stop offset="100%" style="stop-color:#9b59b6"/>
+    </linearGradient>
+    <linearGradient id="actuator-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#e67e22"/>
+      <stop offset="100%" style="stop-color:#f39c12"/>
+    </linearGradient>
+    <linearGradient id="comm-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#2980b9"/>
+      <stop offset="100%" style="stop-color:#3498db"/>
+    </linearGradient>
+    <linearGradient id="input-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#c0392b"/>
+      <stop offset="100%" style="stop-color:#e74c3c"/>
+    </linearGradient>
+    <linearGradient id="power-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#7f8c8d"/>
+      <stop offset="100%" style="stop-color:#95a5a6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="680" rx="12" fill="#fff"/>
+
+  <!-- Title -->
+  <text x="480" y="35" text-anchor="middle" class="title">STM32F103C8T6 系统结构框图</text>
+
+  <!-- ==================== MCU Central Block ==================== -->
+  <rect x="350" y="140" width="260" height="400" rx="10" fill="url(#mcu-grad)" stroke="#2c3e50" stroke-width="2"/>
+  <text x="480" y="180" text-anchor="middle" class="mcu-label">STM32F103C8T6</text>
+  <text x="480" y="198" text-anchor="middle" class="mcu-sub">ARM Cortex-M3 · 72MHz</text>
+  <text x="480" y="213" text-anchor="middle" class="mcu-sub">64KB Flash · 20KB SRAM</text>
+  <text x="480" y="228" text-anchor="middle" class="mcu-sub">LQFP48</text>
+
+  <!-- MCU internal blocks -->
+  <rect x="370" y="245" width="100" height="30" rx="5" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)"/>
+  <text x="420" y="265" text-anchor="middle" style="font-size:11px;fill:#fff;">ADC1 (12bit)</text>
+
+  <rect x="490" y="245" width="100" height="30" rx="5" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)"/>
+  <text x="540" y="265" text-anchor="middle" style="font-size:11px;fill:#fff;">TIM1 (PWM)</text>
+
+  <rect x="370" y="285" width="100" height="30" rx="5" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)"/>
+  <text x="420" y="305" text-anchor="middle" style="font-size:11px;fill:#fff;">I2C1</text>
+
+  <rect x="490" y="285" width="100" height="30" rx="5" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)"/>
+  <text x="540" y="305" text-anchor="middle" style="font-size:11px;fill:#fff;">USART1</text>
+
+  <rect x="370" y="325" width="100" height="30" rx="5" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)"/>
+  <text x="420" y="345" text-anchor="middle" style="font-size:11px;fill:#fff;">RTC (LSI)</text>
+
+  <rect x="490" y="325" width="100" height="30" rx="5" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)"/>
+  <text x="540" y="345" text-anchor="middle" style="font-size:11px;fill:#fff;">GPIO</text>
+
+  <rect x="420" y="365" width="120" height="30" rx="5" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)"/>
+  <text x="480" y="385" text-anchor="middle" style="font-size:11px;fill:#fff;">SWD (Debug)</text>
+
+  <!-- Pin labels on MCU left side -->
+  <text x="345" y="220" text-anchor="end" class="pin-label">PA0 (ADC_CH0)</text>
+  <text x="345" y="240" text-anchor="end" class="pin-label">PA1 (ADC_CH1)</text>
+  <text x="345" y="260" text-anchor="end" class="pin-label">PA2 (ADC_CH2)</text>
+  <text x="345" y="300" text-anchor="end" class="pin-label">PA3 (GPIO_OD)</text>
+  <text x="345" y="340" text-anchor="end" class="pin-label">PA5 (GPIO_PP)</text>
+  <text x="345" y="380" text-anchor="end" class="pin-label">PA9 (USART1_TX)</text>
+  <text x="345" y="420" text-anchor="end" class="pin-label">PA13 (SWDIO)</text>
+  <text x="345" y="440" text-anchor="end" class="pin-label">PA14 (SWCLK)</text>
+
+  <!-- Pin labels on MCU right side -->
+  <text x="615" y="220" class="pin-label">PB6 (I2C1_SCL) →</text>
+  <text x="615" y="240" class="pin-label">PB7 (I2C1_SDA) →</text>
+  <text x="615" y="300" class="pin-label">PB10 (GPIO_IN) →</text>
+  <text x="615" y="320" class="pin-label">PB11 (GPIO_IN) →</text>
+  <text x="615" y="340" class="pin-label">PB1  (GPIO_IN) →</text>
+  <text x="615" y="400" class="pin-label">PC13 (GPIO_PP) →</text>
+  <text x="615" y="440" class="pin-label">TIM1_CH1 (PWM) →</text>
+
+  <!-- Pin labels on MCU bottom -->
+  <text x="430" y="535" text-anchor="middle" class="pin-label">PD0 (OSC_IN)</text>
+  <text x="530" y="535" text-anchor="middle" class="pin-label">PD1 (OSC_OUT)</text>
+
+  <!-- ==================== LEFT PERIPHERALS ==================== -->
+
+  <!-- Light Sensor (ADC) -->
+  <rect x="40" y="170" width="160" height="80" rx="8" fill="url(#sensor-grad)" stroke="#27ae60" stroke-width="1.5"/>
+  <text x="120" y="195" text-anchor="middle" class="periph-title">🔆 光敏传感器模块</text>
+  <text x="120" y="212" text-anchor="middle" class="periph-detail">3路模拟输出</text>
+  <text x="120" y="227" text-anchor="middle" class="periph-detail">PA0 / PA1 / PA2</text>
+  <text x="120" y="242" text-anchor="middle" class="periph-detail">ADC 12bit · 0~3.3V</text>
+  <!-- Connection lines -->
+  <line x1="200" y1="195" x2="260" y2="195" class="conn-line"/>
+  <line x1="260" y1="195" x2="260" y2="220" class="conn-line"/>
+  <line x1="260" y1="220" x2="345" y2="220" class="conn-line"/>
+  <circle cx="200" cy="195" r="3" class="conn-dot"/>
+  <line x1="200" y1="210" x2="250" y2="210" class="conn-line"/>
+  <line x1="250" y1="210" x2="250" y2="240" class="conn-line"/>
+  <line x1="250" y1="240" x2="345" y2="240" class="conn-line"/>
+  <circle cx="200" cy="210" r="3" class="conn-dot"/>
+  <line x1="200" y1="225" x2="240" y2="225" class="conn-line"/>
+  <line x1="240" y1="225" x2="240" y2="260" class="conn-line"/>
+  <line x1="240" y1="260" x2="345" y2="260" class="conn-line"/>
+  <circle cx="200" cy="225" r="3" class="conn-dot"/>
+
+  <!-- DHT11 -->
+  <rect x="40" y="270" width="160" height="80" rx="8" fill="url(#sensor-grad)" stroke="#27ae60" stroke-width="1.5"/>
+  <text x="120" y="295" text-anchor="middle" class="periph-title">🌡️ DHT11 温湿度传感器</text>
+  <text x="120" y="312" text-anchor="middle" class="periph-detail">单总线协议</text>
+  <text x="120" y="327" text-anchor="middle" class="periph-detail">PA3 (开漏上拉)</text>
+  <text x="120" y="342" text-anchor="middle" class="periph-detail">DWT 微秒级延时</text>
+  <line x1="200" y1="300" x2="260" y2="300" class="conn-line"/>
+  <line x1="260" y1="300" x2="345" y2="300" class="conn-line"/>
+  <circle cx="200" cy="300" r="3" class="conn-dot"/>
+
+  <!-- Buzzer -->
+  <rect x="40" y="370" width="160" height="70" rx="8" fill="url(#actuator-grad)" stroke="#e67e22" stroke-width="1.5"/>
+  <text x="120" y="395" text-anchor="middle" class="periph-title">🔔 蜂鸣器报警模块</text>
+  <text x="120" y="412" text-anchor="middle" class="periph-detail">PA5 (推挽输出)</text>
+  <text x="120" y="427" text-anchor="middle" class="periph-detail">Temp&gt;30℃ / Humi&gt;70%</text>
+  <line x1="200" y1="400" x2="260" y2="400" class="conn-line"/>
+  <line x1="260" y1="400" x2="260" y2="340" class="conn-line"/>
+  <line x1="260" y1="340" x2="345" y2="340" class="conn-line"/>
+  <circle cx="200" cy="400" r="3" class="conn-dot"/>
+
+  <!-- ==================== RIGHT PERIPHERALS ==================== -->
+
+  <!-- OLED Display -->
+  <rect x="760" y="170" width="160" height="80" rx="8" fill="url(#display-grad)" stroke="#8e44ad" stroke-width="1.5"/>
+  <text x="840" y="195" text-anchor="middle" class="periph-title">🖥️ OLED 显示屏</text>
+  <text x="840" y="212" text-anchor="middle" class="periph-detail">128×64 · SSD1306</text>
+  <text x="840" y="227" text-anchor="middle" class="periph-detail">PB6 (SCL) · PB7 (SDA)</text>
+  <text x="840" y="242" text-anchor="middle" class="periph-detail">I2C 地址: 0x78</text>
+  <line x1="760" y1="195" x2="700" y2="195" class="conn-line"/>
+  <line x1="700" y1="195" x2="700" y2="220" class="conn-line"/>
+  <line x1="700" y1="220" x2="615" y2="220" class="conn-line"/>
+  <circle cx="760" cy="195" r="3" class="conn-dot"/>
+  <line x1="760" y1="215" x2="690" y2="215" class="conn-line"/>
+  <line x1="690" y1="215" x2="690" y2="240" class="conn-line"/>
+  <line x1="690" y1="240" x2="615" y2="240" class="conn-line"/>
+  <circle cx="760" cy="215" r="3" class="conn-dot"/>
+
+  <!-- Buttons -->
+  <rect x="760" y="270" width="160" height="90" rx="8" fill="url(#input-grad)" stroke="#c0392b" stroke-width="1.5"/>
+  <text x="840" y="295" text-anchor="middle" class="periph-title">🔘 按键模块</text>
+  <text x="840" y="312" text-anchor="middle" class="periph-detail">PB11 — MODE (切换字段)</text>
+  <text x="840" y="327" text-anchor="middle" class="periph-detail">PB10 — UP (数值+1)</text>
+  <text x="840" y="342" text-anchor="middle" class="periph-detail">PB1  — DOWN (数值-1)</text>
+  <text x="840" y="355" text-anchor="middle" class="periph-detail">内部上拉 · 下拉接地</text>
+  <line x1="760" y1="305" x2="700" y2="305" class="conn-line"/>
+  <line x1="700" y1="305" x2="700" y2="300" class="conn-line"/>
+  <line x1="700" y1="300" x2="615" y2="300" class="conn-line"/>
+  <circle cx="760" cy="305" r="3" class="conn-dot"/>
+  <line x1="760" y1="320" x2="680" y2="320" class="conn-line"/>
+  <line x1="680" y1="320" x2="680" y2="320" class="conn-line"/>
+  <line x1="680" y1="320" x2="615" y2="320" class="conn-line"/>
+  <circle cx="760" cy="320" r="3" class="conn-dot"/>
+  <line x1="760" y1="335" x2="670" y2="335" class="conn-line"/>
+  <line x1="670" y1="335" x2="670" y2="340" class="conn-line"/>
+  <line x1="670" y1="340" x2="615" y2="340" class="conn-line"/>
+  <circle cx="760" cy="335" r="3" class="conn-dot"/>
+
+  <!-- LED PWM -->
+  <rect x="760" y="380" width="160" height="70" rx="8" fill="url(#actuator-grad)" stroke="#e67e22" stroke-width="1.5"/>
+  <text x="840" y="405" text-anchor="middle" class="periph-title">💡 LED 照明模块</text>
+  <text x="840" y="422" text-anchor="middle" class="periph-detail">TIM1_CH1 (PWM输出)</text>
+  <text x="840" y="437" text-anchor="middle" class="periph-detail">光照→自动调光 0~999</text>
+  <line x1="760" y1="410" x2="700" y2="410" class="conn-line"/>
+  <line x1="700" y1="410" x2="700" y2="440" class="conn-line"/>
+  <line x1="700" y1="440" x2="615" y2="440" class="conn-line"/>
+  <circle cx="760" cy="410" r="3" class="conn-dot"/>
+
+  <!-- Board LED -->
+  <rect x="760" y="470" width="160" height="55" rx="8" fill="url(#actuator-grad)" stroke="#e67e22" stroke-width="1.5"/>
+  <text x="840" y="493" text-anchor="middle" class="periph-title">💡 板载 LED (PC13)</text>
+  <text x="840" y="510" text-anchor="middle" class="periph-detail">每500ms翻转 · 心跳指示</text>
+  <line x1="760" y1="495" x2="700" y2="495" class="conn-line"/>
+  <line x1="700" y1="495" x2="700" y2="400" class="conn-line"/>
+  <line x1="700" y1="400" x2="615" y2="400" class="conn-line"/>
+  <circle cx="760" cy="495" r="3" class="conn-dot"/>
+
+  <!-- ==================== BOTTOM PERIPHERALS ==================== -->
+
+  <!-- HSE Crystal -->
+  <rect x="370" y="555" width="110" height="50" rx="8" fill="url(#power-grad)" stroke="#7f8c8d" stroke-width="1.5"/>
+  <text x="425" y="578" text-anchor="middle" class="periph-title">🕐 HSE 晶振</text>
+  <text x="425" y="595" text-anchor="middle" class="periph-detail">PD0/PD1 · 8MHz</text>
+  <line x1="425" y1="540" x2="425" y2="555" class="conn-line"/>
+  <line x1="430" y1="540" x2="530" y2="540" class="conn-line" stroke-dasharray="4"/>
+  <line x1="530" y1="540" x2="530" y2="555" class="conn-line"/>
+
+  <!-- USART -->
+  <rect x="40" y="470" width="160" height="55" rx="8" fill="url(#comm-grad)" stroke="#2980b9" stroke-width="1.5"/>
+  <text x="120" y="493" text-anchor="middle" class="periph-title">📡 USART1 串口</text>
+  <text x="120" y="510" text-anchor="middle" class="periph-detail">PA9 (TX) · 115200bps · printf</text>
+  <line x1="200" y1="495" x2="260" y2="495" class="conn-line"/>
+  <line x1="260" y1="495" x2="260" y2="380" class="conn-line"/>
+  <line x1="260" y1="380" x2="345" y2="380" class="conn-line"/>
+  <circle cx="200" cy="495" r="3" class="conn-dot"/>
+
+  <!-- SWD Debug -->
+  <rect x="40" y="555" width="160" height="50" rx="8" fill="url(#comm-grad)" stroke="#2980b9" stroke-width="1.5"/>
+  <text x="120" y="578" text-anchor="middle" class="periph-title">🔧 SWD 调试接口</text>
+  <text x="120" y="595" text-anchor="middle" class="periph-detail">PA13 (SWDIO) · PA14 (SWCLK)</text>
+  <line x1="200" y1="575" x2="260" y2="575" class="conn-line"/>
+  <line x1="260" y1="575" x2="260" y2="420" class="conn-line"/>
+  <line x1="260" y1="420" x2="260" y2="440" class="conn-line"/>
+  <line x1="260" y1="440" x2="345" y2="440" class="conn-line"/>
+  <circle cx="200" cy="575" r="3" class="conn-dot"/>
+  <line x1="200" y1="570" x2="250" y2="570" class="conn-line"/>
+  <line x1="250" y1="570" x2="250" y2="420" class="conn-line"/>
+
+  <!-- Power section -->
+  <rect x="550" y="555" width="160" height="50" rx="8" fill="url(#power-grad)" stroke="#7f8c8d" stroke-width="1.5"/>
+  <text x="630" y="578" text-anchor="middle" class="periph-title">⚡ 电源模块</text>
+  <text x="630" y="595" text-anchor="middle" class="periph-detail">3.3V · LSI 40kHz (RTC)</text>
+
+  <!-- Legend -->
+  <rect x="40" y="630" width="880" height="35" rx="6" fill="#f8f9fa" stroke="#dee2e6"/>
+  <rect x="60" y="640" width="14" height="14" rx="3" fill="url(#sensor-grad)"/>
+  <text x="80" y="652" style="font-size:10px;fill:#555;">传感器</text>
+  <rect x="130" y="640" width="14" height="14" rx="3" fill="url(#display-grad)"/>
+  <text x="150" y="652" style="font-size:10px;fill:#555;">显示</text>
+  <rect x="195" y="640" width="14" height="14" rx="3" fill="url(#actuator-grad)"/>
+  <text x="215" y="652" style="font-size:10px;fill:#555;">执行器</text>
+  <rect x="265" y="640" width="14" height="14" rx="3" fill="url(#input-grad)"/>
+  <text x="285" y="652" style="font-size:10px;fill:#555;">输入</text>
+  <rect x="325" y="640" width="14" height="14" rx="3" fill="url(#comm-grad)"/>
+  <text x="345" y="652" style="font-size:10px;fill:#555;">通信</text>
+  <rect x="395" y="640" width="14" height="14" rx="3" fill="url(#power-grad)"/>
+  <text x="415" y="652" style="font-size:10px;fill:#555;">时钟/电源</text>
+
+  <text x="700" y="652" text-anchor="end" style="font-size:10px;fill:#aaa;">Keil MDK-ARM · HAL库 · STM32CubeMX</text>
+</svg>
+</body>
+</html>
